@@ -1,0 +1,104 @@
+---
+title: "Gestión de Pedidos en Comida Rápida"
+author: "Jesus Quispe"
+format: 
+  html:
+    toc: true
+    theme: cosmo
+    number-sections: true
+---
+
+## Objetivo del Proyecto
+
+## Optimizar el sistema de gestión de pedidos de comida rápida.
+
+------------------------------------------------------------------------
+
+### Etapa de Recolección de Datos
+Objetivo: Obtener una base de datos representativa para el análisis de tiempos.
+Métodos: Se utiliza una simulación Monte Carlo para generar datos de pedidos basados en el canal de venta (Digital vs. Tradicional).
+
+------------------------------------------------------------------------
+
+```{r}
+#| label: bloque-1-recoleccion
+#| warning: false
+
+# Configuración de simulación
+set.seed(123)
+n_pedidos <- 100
+productos <- c("Pizza", "Hamburguesa", "Pollo", "Salchipapa", "Gaseosa")
+
+# Generación del dataframe
+df_pedidos <- data.frame(
+  ID = 1:n_pedidos,
+  Producto = sample(productos, n_pedidos, replace = TRUE),
+  Canal = sample(c("Digital", "Tradicional"), n_pedidos, replace = TRUE),
+  Cant = sample(1:5, n_pedidos, replace = TRUE)
+)
+
+# Lógica de tiempos: Digital es más eficiente que el Tradicional
+df_pedidos$Tiempo <- ifelse(df_pedidos$Canal == "Digital", 
+                         round(rnorm(n_pedidos, 8 + df_pedidos$Cant*0.5, 1.5), 1), 
+                         round(rnorm(n_pedidos, 18 + df_pedidos$Cant*0.8, 2.5), 1))
+
+# Mostrar los primeros registros
+head(df_pedidos)
+```
+
+## Análisis Descriptivo de los Datos
+
+### Objetivo: Identificar patrones de consumo y distribución de carga de trabajo. Métodos: Análisis de frecuencias y visualización mediante gráficos de cajas y barras.
+
+```{r}
+#| label: bloque-2-descriptivo
+library(ggplot2)
+
+# Gráfico de cajas para ver la distribución de tiempos por canal
+ggplot(df_pedidos, aes(x = Canal, y = Tiempo, fill = Canal)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(title = "Distribución de Tiempos por Canal", y = "Minutos")
+
+# Gráfico de barras de productos más pedidos
+ggplot(df_pedidos, aes(x = Producto, fill = Producto)) +
+  geom_bar() +
+  coord_flip() +
+  theme_light() +
+  labs(title = "Preferencia de Productos")
+```
+
+## Identificación de Relaciones y Tendencias
+
+### Objetivo: Modelar la relación entre el volumen del pedido y el tiempo de despacho. Métodos: Regresión Lineal Múltiple para cuantificar el impacto de la cantidad y el canal en el tiempo.
+
+```{r}
+#| label: bloque-3-regresion
+# Creación del modelo predictivo
+modelo_pedidos <- lm(Tiempo ~ Cant + Canal, data = df_pedidos)
+
+# Resumen estadístico del modelo
+summary(modelo_pedidos)
+
+# Visualización de la tendencia lineal
+ggplot(df_pedidos, aes(x = Cant, y = Tiempo, color = Canal)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = TRUE) +
+  theme_minimal() +
+  labs(title = "Tendencia: Cantidad vs Tiempo")
+```
+
+## Evaluación de Hipótesis
+
+### Objetivo: Validar si existe una diferencia estadísticamente significativa entre los canales de atención. Métodos: Prueba T-Student para muestras independientes.
+
+```{r}
+#| label: bloque-4-hipotesis
+
+# Prueba de Hipótesis
+# Ho: No hay diferencia entre Digital y Tradicional
+# Ha: El canal Digital es significativamente distinto al Tradicional
+prueba_t <- t.test(Tiempo ~ Canal, data = df_pedidos)
+
+print(prueba_t)
+```
