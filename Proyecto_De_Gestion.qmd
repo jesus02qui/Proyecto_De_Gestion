@@ -1,6 +1,6 @@
 ---
 title: "Gestión de Pedidos en Comida Rápida"
-author: "Jesus Quispe"
+author: "Grupo 1"
 format: 
   html:
     toc: true
@@ -10,15 +10,13 @@ format:
 
 ## Objetivo del Proyecto
 
-## Optimizar el sistema de gestión de pedidos de comida rápida.
+*Analizar la oferta y de manda para poder implementar una empresa dedicada al rubro de la comida rápida “hamburguesería” analizar la demanda que tiene en la zona y creando un programa adecuado para su rendimiento optimo acortando los tiempos de espera que son una de las metas y ser auto sustentable mediante la toma de mediciones con los programas que se implementan*
 
 ------------------------------------------------------------------------
 
-### Etapa de Recolección de Datos
-Objetivo: Obtener una base de datos representativa para el análisis de tiempos.
-Métodos: Se utiliza una simulación Monte Carlo para generar datos de pedidos basados en el canal de venta (Digital vs. Tradicional).
+## Etapa de Recolección de Datos
 
-------------------------------------------------------------------------
+Para esta etapa, se generó una base de datos representativa enfocada en el análisis de tiempos mediante una simulación de Monte Carlo de 100 pedidos. Esta simulación permitió estructurar datos comparativos entre los canales de venta Digital y Tradicional, incluyendo variables operativas clave como el tipo de producto (pizza, hamburguesa, pollo, salchipapa o gaseosa), la cantidad de ítems por orden y el tiempo de despacho estimado para cada escenario.
 
 ```{r}
 #| label: bloque-1-recoleccion
@@ -48,7 +46,7 @@ head(df_pedidos)
 
 ## Análisis Descriptivo de los Datos
 
-### Objetivo: Identificar patrones de consumo y distribución de carga de trabajo. Métodos: Análisis de frecuencias y visualización mediante gráficos de cajas y barras.
+El análisis descriptivo se enfocó en identificar patrones de consumo y la distribución de la carga de trabajo mediante el uso de frecuencias y visualizaciones. Utilizando gráficos de cajas, se evidenció visualmente la distribución y diferencia de los tiempos de atención entre ambos canales. Complementariamente, un gráfico de barras ilustró las preferencias de los clientes, permitiendo identificar con exactitud el volumen de demanda de los productos ofrecidos, liderados por la salchipapa y el pollo.
 
 ```{r}
 #| label: bloque-2-descriptivo
@@ -70,7 +68,9 @@ ggplot(df_pedidos, aes(x = Producto, fill = Producto)) +
 
 ## Identificación de Relaciones y Tendencias
 
-### Objetivo: Modelar la relación entre el volumen del pedido y el tiempo de despacho. Métodos: Regresión Lineal Múltiple para cuantificar el impacto de la cantidad y el canal en el tiempo.
+Modelar la relación entre el volumen del pedido y el tiempo de despacho, cuantificando el impacto de cada factor en el resultado.
+
+Métodos: Regresión Lineal Múltiple, que permite evaluar el efecto combinado de variables cuantitativas (cantidad) y cualitativas (canal) sobre la variable dependiente (tiempo), lo que nos permitirá tener una tendencia para poder identificar las distintas variables
 
 ```{r}
 #| label: bloque-3-regresion
@@ -90,7 +90,7 @@ ggplot(df_pedidos, aes(x = Cant, y = Tiempo, color = Canal)) +
 
 ## Evaluación de Hipótesis
 
-### Objetivo: Validar si existe una diferencia estadísticamente significativa entre los canales de atención. Métodos: Prueba T-Student para muestras independientes.
+Para validar si la diferencia operativa entre los canales de atención era estadísticamente significativa, se aplicó una prueba T-Student para muestras independientes. Los resultados de la prueba rechazaron de forma contundente la hipótesis de igualdad ($p < 2.2e-16$), demostrando que el canal Digital es significativamente más rápido, logrando un tiempo promedio de atención de 9.72 minutos frente a los 20.39 minutos del canal Tradicional.
 
 ```{r}
 #| label: bloque-4-hipotesis

@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Jesus Quispe">
+<meta name="author" content="Grupo 1">
 
 <title>Gestión de Pedidos en Comida Rápida</title>
 <style>
@@ -67,11 +67,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="Proyecto_De_Gestion_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="Proyecto_De_Gestion_files/libs/quarto-html/anchor.min.js"></script>
 <link href="Proyecto_De_Gestion_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="Proyecto_De_Gestion_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="Proyecto_De_Gestion_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="Proyecto_De_Gestion_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="Proyecto_De_Gestion_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="Proyecto_De_Gestion_files/libs/bootstrap/bootstrap-4d7f0bce1131f3e5f9547cd857cfbfc8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -84,22 +113,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#objetivo-del-proyecto" id="toc-objetivo-del-proyecto" class="nav-link active" data-scroll-target="#objetivo-del-proyecto"><span class="header-section-number">1</span> Objetivo del Proyecto</a></li>
-  <li><a href="#optimizar-el-sistema-de-gestión-de-pedidos-de-comida-rápida." id="toc-optimizar-el-sistema-de-gestión-de-pedidos-de-comida-rápida." class="nav-link" data-scroll-target="#optimizar-el-sistema-de-gestión-de-pedidos-de-comida-rápida."><span class="header-section-number">2</span> Optimizar el sistema de gestión de pedidos de comida rápida.</a>
-  <ul class="collapse">
-  <li><a href="#etapa-de-recolección-de-datos" id="toc-etapa-de-recolección-de-datos" class="nav-link" data-scroll-target="#etapa-de-recolección-de-datos"><span class="header-section-number">2.1</span> Etapa de Recolección de Datos</a></li>
-  </ul></li>
-  <li><a href="#análisis-descriptivo-de-los-datos" id="toc-análisis-descriptivo-de-los-datos" class="nav-link" data-scroll-target="#análisis-descriptivo-de-los-datos"><span class="header-section-number">3</span> Análisis Descriptivo de los Datos</a>
-  <ul class="collapse">
-  <li><a href="#objetivo-identificar-patrones-de-consumo-y-distribución-de-carga-de-trabajo.-métodos-análisis-de-frecuencias-y-visualización-mediante-gráficos-de-cajas-y-barras." id="toc-objetivo-identificar-patrones-de-consumo-y-distribución-de-carga-de-trabajo.-métodos-análisis-de-frecuencias-y-visualización-mediante-gráficos-de-cajas-y-barras." class="nav-link" data-scroll-target="#objetivo-identificar-patrones-de-consumo-y-distribución-de-carga-de-trabajo.-métodos-análisis-de-frecuencias-y-visualización-mediante-gráficos-de-cajas-y-barras."><span class="header-section-number">3.1</span> Objetivo: Identificar patrones de consumo y distribución de carga de trabajo. Métodos: Análisis de frecuencias y visualización mediante gráficos de cajas y barras.</a></li>
-  </ul></li>
-  <li><a href="#identificación-de-relaciones-y-tendencias" id="toc-identificación-de-relaciones-y-tendencias" class="nav-link" data-scroll-target="#identificación-de-relaciones-y-tendencias"><span class="header-section-number">4</span> Identificación de Relaciones y Tendencias</a>
-  <ul class="collapse">
-  <li><a href="#objetivo-modelar-la-relación-entre-el-volumen-del-pedido-y-el-tiempo-de-despacho.-métodos-regresión-lineal-múltiple-para-cuantificar-el-impacto-de-la-cantidad-y-el-canal-en-el-tiempo." id="toc-objetivo-modelar-la-relación-entre-el-volumen-del-pedido-y-el-tiempo-de-despacho.-métodos-regresión-lineal-múltiple-para-cuantificar-el-impacto-de-la-cantidad-y-el-canal-en-el-tiempo." class="nav-link" data-scroll-target="#objetivo-modelar-la-relación-entre-el-volumen-del-pedido-y-el-tiempo-de-despacho.-métodos-regresión-lineal-múltiple-para-cuantificar-el-impacto-de-la-cantidad-y-el-canal-en-el-tiempo."><span class="header-section-number">4.1</span> Objetivo: Modelar la relación entre el volumen del pedido y el tiempo de despacho. Métodos: Regresión Lineal Múltiple para cuantificar el impacto de la cantidad y el canal en el tiempo.</a></li>
-  </ul></li>
-  <li><a href="#evaluación-de-hipótesis" id="toc-evaluación-de-hipótesis" class="nav-link" data-scroll-target="#evaluación-de-hipótesis"><span class="header-section-number">5</span> Evaluación de Hipótesis</a>
-  <ul class="collapse">
-  <li><a href="#objetivo-validar-si-existe-una-diferencia-estadísticamente-significativa-entre-los-canales-de-atención.-métodos-prueba-t-student-para-muestras-independientes." id="toc-objetivo-validar-si-existe-una-diferencia-estadísticamente-significativa-entre-los-canales-de-atención.-métodos-prueba-t-student-para-muestras-independientes." class="nav-link" data-scroll-target="#objetivo-validar-si-existe-una-diferencia-estadísticamente-significativa-entre-los-canales-de-atención.-métodos-prueba-t-student-para-muestras-independientes."><span class="header-section-number">5.1</span> Objetivo: Validar si existe una diferencia estadísticamente significativa entre los canales de atención. Métodos: Prueba T-Student para muestras independientes.</a></li>
-  </ul></li>
+  <li><a href="#etapa-de-recolección-de-datos" id="toc-etapa-de-recolección-de-datos" class="nav-link" data-scroll-target="#etapa-de-recolección-de-datos"><span class="header-section-number">2</span> Etapa de Recolección de Datos</a></li>
+  <li><a href="#análisis-descriptivo-de-los-datos" id="toc-análisis-descriptivo-de-los-datos" class="nav-link" data-scroll-target="#análisis-descriptivo-de-los-datos"><span class="header-section-number">3</span> Análisis Descriptivo de los Datos</a></li>
+  <li><a href="#identificación-de-relaciones-y-tendencias" id="toc-identificación-de-relaciones-y-tendencias" class="nav-link" data-scroll-target="#identificación-de-relaciones-y-tendencias"><span class="header-section-number">4</span> Identificación de Relaciones y Tendencias</a></li>
+  <li><a href="#evaluación-de-hipótesis" id="toc-evaluación-de-hipótesis" class="nav-link" data-scroll-target="#evaluación-de-hipótesis"><span class="header-section-number">5</span> Evaluación de Hipótesis</a></li>
   </ul>
 </nav>
 </div>
@@ -117,7 +134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Jesus Quispe </p>
+             <p>Grupo 1 </p>
           </div>
   </div>
     
@@ -132,14 +149,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="objetivo-del-proyecto" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="objetivo-del-proyecto"><span class="header-section-number">1</span> Objetivo del Proyecto</h2>
+<p><em>Analizar la oferta y de manda para poder implementar una empresa dedicada al rubro de la comida rápida “hamburguesería” analizar la demanda que tiene en la zona y creando un programa adecuado para su rendimiento optimo acortando los tiempos de espera que son una de las metas y ser auto sustentable mediante la toma de mediciones con los programas que se implementan</em></p>
+<hr>
 </section>
-<section id="optimizar-el-sistema-de-gestión-de-pedidos-de-comida-rápida." class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="optimizar-el-sistema-de-gestión-de-pedidos-de-comida-rápida."><span class="header-section-number">2</span> Optimizar el sistema de gestión de pedidos de comida rápida.</h2>
-<hr>
-<section id="etapa-de-recolección-de-datos" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="etapa-de-recolección-de-datos"><span class="header-section-number">2.1</span> Etapa de Recolección de Datos</h3>
-<p>Objetivo: Obtener una base de datos representativa para el análisis de tiempos. Métodos: Se utiliza una simulación Monte Carlo para generar datos de pedidos basados en el canal de venta (Digital vs.&nbsp;Tradicional).</p>
-<hr>
+<section id="etapa-de-recolección-de-datos" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="etapa-de-recolección-de-datos"><span class="header-section-number">2</span> Etapa de Recolección de Datos</h2>
+<p>Para esta etapa, se generó una base de datos representativa enfocada en el análisis de tiempos mediante una simulación de Monte Carlo de 100 pedidos. Esta simulación permitió estructurar datos comparativos entre los canales de venta Digital y Tradicional, incluyendo variables operativas clave como el tipo de producto (pizza, hamburguesa, pollo, salchipapa o gaseosa), la cantidad de ítems por orden y el tiempo de despacho estimado para cada escenario.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Configuración de simulación</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
@@ -172,11 +187,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-</section>
 <section id="análisis-descriptivo-de-los-datos" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="análisis-descriptivo-de-los-datos"><span class="header-section-number">3</span> Análisis Descriptivo de los Datos</h2>
-<section id="objetivo-identificar-patrones-de-consumo-y-distribución-de-carga-de-trabajo.-métodos-análisis-de-frecuencias-y-visualización-mediante-gráficos-de-cajas-y-barras." class="level3" data-number="3.1">
-<h3 data-number="3.1" class="anchored" data-anchor-id="objetivo-identificar-patrones-de-consumo-y-distribución-de-carga-de-trabajo.-métodos-análisis-de-frecuencias-y-visualización-mediante-gráficos-de-cajas-y-barras."><span class="header-section-number">3.1</span> Objetivo: Identificar patrones de consumo y distribución de carga de trabajo. Métodos: Análisis de frecuencias y visualización mediante gráficos de cajas y barras.</h3>
+<p>El análisis descriptivo se enfocó en identificar patrones de consumo y la distribución de la carga de trabajo mediante el uso de frecuencias y visualizaciones. Utilizando gráficos de cajas, se evidenció visualmente la distribución y diferencia de los tiempos de atención entre ambos canales. Complementariamente, un gráfico de barras ilustró las preferencias de los clientes, permitiendo identificar con exactitud el volumen de demanda de los productos ofrecidos, liderados por la salchipapa y el pollo.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -207,11 +220,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-</section>
 <section id="identificación-de-relaciones-y-tendencias" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="identificación-de-relaciones-y-tendencias"><span class="header-section-number">4</span> Identificación de Relaciones y Tendencias</h2>
-<section id="objetivo-modelar-la-relación-entre-el-volumen-del-pedido-y-el-tiempo-de-despacho.-métodos-regresión-lineal-múltiple-para-cuantificar-el-impacto-de-la-cantidad-y-el-canal-en-el-tiempo." class="level3" data-number="4.1">
-<h3 data-number="4.1" class="anchored" data-anchor-id="objetivo-modelar-la-relación-entre-el-volumen-del-pedido-y-el-tiempo-de-despacho.-métodos-regresión-lineal-múltiple-para-cuantificar-el-impacto-de-la-cantidad-y-el-canal-en-el-tiempo."><span class="header-section-number">4.1</span> Objetivo: Modelar la relación entre el volumen del pedido y el tiempo de despacho. Métodos: Regresión Lineal Múltiple para cuantificar el impacto de la cantidad y el canal en el tiempo.</h3>
+<p>Modelar la relación entre el volumen del pedido y el tiempo de despacho, cuantificando el impacto de cada factor en el resultado.</p>
+<p>Métodos: Regresión Lineal Múltiple, que permite evaluar el efecto combinado de variables cuantitativas (cantidad) y cualitativas (canal) sobre la variable dependiente (tiempo), lo que nos permitirá tener una tendencia para poder identificar las distintas variables</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creación del modelo predictivo</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>modelo_pedidos <span class="ot">&lt;-</span> <span class="fu">lm</span>(Tiempo <span class="sc">~</span> Cant <span class="sc">+</span> Canal, <span class="at">data =</span> df_pedidos)</span>
@@ -257,11 +269,9 @@ F-statistic: 347.9 on 2 and 97 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </section>
-</section>
 <section id="evaluación-de-hipótesis" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="evaluación-de-hipótesis"><span class="header-section-number">5</span> Evaluación de Hipótesis</h2>
-<section id="objetivo-validar-si-existe-una-diferencia-estadísticamente-significativa-entre-los-canales-de-atención.-métodos-prueba-t-student-para-muestras-independientes." class="level3" data-number="5.1">
-<h3 data-number="5.1" class="anchored" data-anchor-id="objetivo-validar-si-existe-una-diferencia-estadísticamente-significativa-entre-los-canales-de-atención.-métodos-prueba-t-student-para-muestras-independientes."><span class="header-section-number">5.1</span> Objetivo: Validar si existe una diferencia estadísticamente significativa entre los canales de atención. Métodos: Prueba T-Student para muestras independientes.</h3>
+<p>Para validar si la diferencia operativa entre los canales de atención era estadísticamente significativa, se aplicó una prueba T-Student para muestras independientes. Los resultados de la prueba rechazaron de forma contundente la hipótesis de igualdad (<span class="math inline">\(p &lt; 2.2e-16\)</span>), demostrando que el canal Digital es significativamente más rápido, logrando un tiempo promedio de atención de 9.72 minutos frente a los 20.39 minutos del canal Tradicional.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prueba de Hipótesis</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ho: No hay diferencia entre Digital y Tradicional</span></span>
@@ -283,7 +293,6 @@ sample estimates:
                  9.721569                 20.397959 </code></pre>
 </div>
 </div>
-</section>
 </section>
 
 </main>
